@@ -9,14 +9,10 @@ https://www.sciencebase.gov/catalog/item/57645ff2e4b07657d19ba8e8
 
 the zipped geopackage is required
 
-### GeoGlows
-GeoGlows v2 is used for the *AK* reference and can be downloaded from the following location:
-- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=801/
-- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=802/
-- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=803/
-- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=705/
+The USGS Reference Hydrofabric is used for *AK* and can be downloaded for the entire state here (as VPU 19):
+https://www.sciencebase.gov/catalog/item/6644f800d34e1955f5a42da9
 
-the `catchment.parquet` and `streams_mapping.gpkg` files are required from each VPU
+the reference_19 geopackage is required
 
 ### saved location
 
