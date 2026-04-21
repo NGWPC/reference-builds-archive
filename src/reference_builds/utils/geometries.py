@@ -140,7 +140,7 @@ def _fix_divide_exclaves(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
             intersection_areas[idx] = 0.0
             best_idx = intersection_areas.argmax()
             gdf.loc[best_idx, "geometry"] = gdf["geometry"][best_idx].union(exclave)
-            fixed_count = fixed_count + 1
+            fixed_count += 1
 
     logger.info(f"fix_divide_exclaves: fixed/merged {fixed_count} polygons")
     return gdf
