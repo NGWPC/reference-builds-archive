@@ -127,7 +127,6 @@ def _find_exclaves(geom: Geometry) -> pd.Series:
 def _fix_divide_exclaves(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     """Remove exclaves from catchment geometries, merging them in with the neighbor it intersects the most with"""
     exclaves = gdf["geometry"].apply(_find_exclaves)
-    print(exclaves)
 
     gdf["geometry"] = exclaves["geometry"]
     for idx, e in exclaves["exclaves"].items():
