@@ -1,9 +1,13 @@
 """A file for all geometry related internal functions"""
 
+import logging
+
 import geopandas as gpd
 import pandas as pd
 from shapely import Geometry, wkb
 from shapely.geometry import LineString, MultiLineString, MultiPolygon, Point
+
+logger = logging.getLogger(__name__)
 
 
 def _ensure_geometry(geom):  # type: ignore[no-untyped-def]
@@ -117,7 +121,6 @@ def _find_exclaves(geom: Geometry) -> pd.Series:
         if part.intersects(main_part_buffered):
             included_parts.append(part)
             main_part = MultiPolygon(included_parts)
-            if main_part.geom_type != "MultiPolygon":
         else:
             exclaves.append(part)
     return pd.Series(data={"geometry": main_part, "exclaves": exclaves}, index=["geometry", "exclaves"])
@@ -127,6 +130,8 @@ def _fix_divide_exclaves(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     """Remove exclaves from catchment geometries, merging them in with the neighbor it intersects the most with"""
     exclaves = gdf["geometry"].apply(_find_exclaves)
 
+    fixed_count = 0
+
     gdf["geometry"] = exclaves["geometry"]
     for idx, e in exclaves["exclaves"].items():
         for exclave in e:
@@ -134,9 +139,10 @@ def _fix_divide_exclaves(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
             intersection_areas = gdf.intersection(buffer).area
             intersection_areas[idx] = 0.0
             best_idx = intersection_areas.argmax()
-            print(f"exclave map {idx} to {best_idx}")
             gdf.loc[best_idx, "geometry"] = gdf["geometry"][best_idx].union(exclave)
+            fixed_count = fixed_count + 1
 
+    logger.info(f"fix_divide_exclaves: fixed/merged {fixed_count} polygons")
     return gdf
 
 

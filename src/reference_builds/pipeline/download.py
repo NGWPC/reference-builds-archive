@@ -7,6 +7,7 @@ from typing import Any, cast
 import geopandas as gpd
 import pandas as pd
 import polars as pl
+from shapely.geometry import MultiLineString
 
 from reference_builds.configs import ReferenceConfig
 from reference_builds.utils import _validate_and_fix_geometries
@@ -233,6 +234,10 @@ def download_usgs_hf_data(**context: dict[str, Any]) -> dict[str, pl.DataFrame]:
 
     # load layers
     flowpaths = _load_and_concat_layers(gpkg_files, layer_name="reference_flowline").to_crs("EPSG:4326")
+
+    flowpaths["geometry"] = flowpaths["geometry"].apply(
+        lambda x: x if x.geom_type == "MultiLineString" else MultiLineString([x])
+    )
 
     valid_hydroseq = set(flowpaths["hydroseq"].unique())
     flowpaths.loc[~flowpaths["dnhydroseq"].isin(valid_hydroseq), "dnhydroseq"] = 0
