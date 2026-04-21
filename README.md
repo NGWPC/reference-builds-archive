@@ -14,6 +14,15 @@ https://www.sciencebase.gov/catalog/item/6644f800d34e1955f5a42da9
 
 the reference_19 geopackage is required
 
+### GeoGlows
+Prior to reference 0.1.6, GeoGlows v2 was used for the *AK* reference and the code to use it is still present. The source files can be downloaded from the following location:
+- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=801/
+- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=802/
+- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=803/
+- http://geoglows-v2.s3-website-us-west-2.amazonaws.com/#hydrography/vpu=705/
+
+the `catchment.parquet` and `streams_mapping.gpkg` files are required from each VPU
+
 ### saved location
 
 This data only needs to be unzipped in it's "domain" folder for it to be picked up by the example scripts

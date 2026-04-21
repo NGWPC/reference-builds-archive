@@ -551,11 +551,9 @@ def _trace_usgs_hf_attributes(
         length_km = length_lookup.get(link_id, 0.0)
 
         # Get local catchment area (from catchments, keyed by comid)
-        # local_areasqkm = catchment_area_lookup.get(link_id, 0.0)
         local_areasqkm = catchment_area_lookup.get(comid, 0.0)
 
         # Get geometries
-        # catchment_geometry = catchment_geom_lookup.get(link_id)
         catchment_geometry = catchment_geom_lookup.get(comid)
         flowpath_geometry = fp_geom_lookup.get(link_id)
 
