@@ -9,7 +9,7 @@ https://www.sciencebase.gov/catalog/item/57645ff2e4b07657d19ba8e8
 
 the zipped geopackage is required
 
-The USGS Reference Hydrofabric is used for *AK* and can be downloaded for the entire state here (as VPU 19):
+Since reference 0.1.6, The USGS Reference Hydrofabric is used for *AK* and can be downloaded for the entire state here (as VPU 19). This change was made to include more coastal areas for better NWM support:
 https://www.sciencebase.gov/catalog/item/6644f800d34e1955f5a42da9
 
 the reference_19 geopackage is required
