@@ -10,6 +10,7 @@ import polars as pl
 
 from reference_builds.configs import ReferenceConfig
 from reference_builds.utils import _validate_and_fix_geometries
+from reference_builds.utils.geometries import _fix_divide_exclaves
 
 logger = logging.getLogger(__name__)
 
@@ -250,6 +251,7 @@ def download_usgs_hf_data(**context: dict[str, Any]) -> dict[str, pl.DataFrame]:
     _flowpaths = _flowpaths[_flowpaths["comid"].isin(catchments["COMID"])]
 
     catchments = _validate_and_fix_geometries(catchments, geom_type="divides")
+    catchments = _fix_divide_exclaves(catchments.to_crs("EPSG:3338")).to_crs("EPSG:4326")
 
     return {
         "usgs_flowpaths": pl.from_pandas(_flowpaths.to_wkb()),

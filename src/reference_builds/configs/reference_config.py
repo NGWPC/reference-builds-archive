@@ -11,7 +11,7 @@ from pyprojroot import here
 from reference_builds import __version__
 
 
-class BaseDataset(str, Enum):
+class BaseDataset(str, Enum):  # noqa: UP042
     """Enum for the base dataset used in reference builds"""
 
     NHD = "nhd"
