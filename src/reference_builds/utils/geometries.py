@@ -118,7 +118,6 @@ def _find_exclaves(geom: Geometry) -> pd.Series:
             included_parts.append(part)
             main_part = MultiPolygon(included_parts)
             if main_part.geom_type != "MultiPolygon":
-                print(main_part.geom_type)
         else:
             exclaves.append(part)
     return pd.Series(data={"geometry": main_part, "exclaves": exclaves}, index=["geometry", "exclaves"])
